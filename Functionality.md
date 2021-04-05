@@ -9,16 +9,17 @@ Functionality that works independent of configured product:
  * [Process Querying](./ProcessQuerying)
  * [Process Investigation](./ProcessInvestigation)
  * [Live Response](./LiveResponse)
-    * [Collections](./LR-Collections#editing-your-configuration-file)
-    * [Remediations](./LR-Remediations#how-to-use-out-of-the-box-functionality)
-    * [Playbooks](./LR-Playbooks)
-    * [Scripted collections/remediations](./LR-Scripted)
-    * [Quarantine/Isolation/Containment](./LR-Containment)
-    * [General/Other](./LR-Generic)
-      * [Put files](./LR-Generic#put-file)
-      * [Execute commands](./LR-Generic#execute)
- * [Enumerations (limited)](./Enumerations)
- * [Sessions (limited)](./LR-Sessions)
+    * [Commands](./LiveResponse#live-respoonse-commands)
+    * [Collection](./LiveResponse#live-response-collection)
+    * [Remediation](./LiveResponse#live-response-remediation)
+    * [Playbooks](./LiveResponse#live-response-playbooks)
+    * [Scripted Live Response](./LiveResponse#live-response-remediation-scripts)
+    * [Quarantine/Isolation/Containment](./LiveResponse#endpoint-containment)
+    * [General/Other](./LiveResponse#general-live-response-commands)
+       * [Put files](./LiveResponse#put-file)
+       * [Execute commands](./LiveResponse#execute)
+    * Enumerations
+    * [Sessions](./LiveResponse#live-response-sessions)
 
 Functionality specific to Carbon Black PSC:
 
