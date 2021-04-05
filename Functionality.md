@@ -32,5 +32,5 @@ Functionality specific to Carbon Black PSC:
 
 Functionality specific to Carbon Black Response:
 
-  * [Sensor Queries](./SensorQueries)
-  * [Watchlists](./ResponseWatchlists)
+  * [Sensor Queries](./Response-Only-Functionality#query-sensors-response-only)
+  * [Watchlists](./Response-Only-Functionality#response-watchlists)
