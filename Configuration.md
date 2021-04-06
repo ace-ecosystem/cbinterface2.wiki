@@ -22,7 +22,7 @@ The following table maps what API permissions are required for each area of CbIn
 
 | `cbinterface` functionality    | API Permission Name          | Access Level         |
 | ------------------------------ | ---------------------------- | -------------------- |
-| Process Search & Investigation | org.search.events            | READ                 |
+| Process Search & Investigation | org.search.events            | READ, CREATE, UPDATE |
 | Universal Binary Store         | ubs.org.file, ubs.org.sha256 | READ                 |
 | PSC Device Info                | device                       | READ                 |
 | PSC Device Quarantine          | device.quarantine            | Execute              |
