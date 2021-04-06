@@ -48,15 +48,15 @@ optional arguments:
 
 ##### Example: Update an Watchlist Report IOC Query
 
-Here is an example of updating an IOC Queries in a Watchlist Reports with report ID '7cfS4WgsQ0KspU4SNl7Wg'.
+Here is an example of updating an IOC Queries in a Watchlist Reports with report ID '0KspU7cfSQ4S4WgsNl7Wg'.
 
 If I do not know the IOC ID of the QueryIOC in the report, I can list the report:
 
 ```
-cbinterface intel watchlists -wr 7cfS4WgsQ0KspU4SNl7Wg
+cbinterface intel watchlists -wr 0KspU7cfSQ4S4WgsNl7Wg
 
 ------------------------- INTEL REPORT -------------------------
-	id: 7cfS4WgsQ0KspU4SNl7Wg
+	id: 0KspU7cfSQ4S4WgsNl7Wg
 	timestamp: 1617406997
 	title: ACE_explorer_cmd_schtasks
 	description: Legacy Cb Response Watchlist Description: utilized in CVE-2017-0199
@@ -79,3 +79,10 @@ cbinterface intel watchlists -wr 7cfS4WgsQ0KspU4SNl7Wg
 
 So there is just one IOC in this report. We can edit the query like so:
 
+```
+$ cbinterface intel watchlists --update-ioc-query 0KspU7cfSQ4S4WgsNl7Wg/1
+Enter new query: (parent_name:explorer.exe process_name:cmd.exe childproc_name:schtasks.exe -process_username:a277547 -childproc_name:admin-tool1.exe) -enriched:true 
+2021-04-05 20:35:19 analysis cbinterface.psc.cli[6386] INFO Query IOC ID=1 of report ID=7cfS4WgsQ0KspU4SNl7Wg successfully updated.
+```
+
+The Carbon Black Cloud server will return an error if the new query does not validate and the Report IOC will not be updated.
