@@ -41,7 +41,7 @@ optional arguments:
 
 ### Live Response Commands
 
-Thanks to Carbon Blacks "job" implementation and the functionality to support it that they provide in `cbapi`, I was able to create all of the live response functions as "commands". Getting a file from an enpoint is an example of a command and implemented via the `cbinterface.commands.GetFile` command function.
+Thanks to Carbon Blacks "job" implementation and the functionality to support it that they provide in `cbapi`, I was able to create all of the live response functions as "commands". Getting a file from an endpoint is an example of a command and implemented via the `cbinterface.commands.GetFile` command function.
 
 These commands become building blocks for live response "playbooks" and scripts. Collecting browsing history is an example of a playbook. Remediating a NanoCore infection with an example of a script.
 
@@ -167,14 +167,14 @@ Configured Playbooks:
 
 Create your own and use the `-f` to execute them.
 
-You can also save your playbooks by adding them to a global cbinterface config file, `/etc/carbonblack/cbinterface/ini` or a user specific one `~/.carbonblack/cbinterface.ini` Put them under a sections named `playbooks`. Keys should be unique (the name of the playbook works well) and the value should be the absolute path to the playbook config. Like this:
+You can also save your playbooks by adding them to a global cbinterface config file, `/etc/carbonblack/cbinterface.ini` or a user specific one `~/.carbonblack/cbinterface.ini` Put them under a sections named `playbooks`. Keys should be unique (the name of the playbook works well) and the value should be the absolute path to the playbook config. Like this:
 
 ```
 [playbooks]
 collect_browsing_history=/etc/carbonblack/playbooks/collect_browsing_history.ini
 ```
 
-Here is the playbook template you can use to create playbooks. Read the commends in the template for guidance.
+Here is the playbook template you can use to create playbooks. Read the comments in the template for guidance.
 
 ```
 $ cbinterface lr fakeHostName pb --write-template 
@@ -188,7 +188,7 @@ $ cat playbook.ini
 name=My cool playbook
 ; description of playbook
 description=This playbook does helpful IDR stuff that enables analysts.
-; A comma seperated list of arguments this playbook requires
+; A comma separated list of arguments this playbook requires
 ; These required_arguments map to non-standard placeholders (see NOTE2)
 required_arguments=
 
@@ -226,7 +226,7 @@ client_file_path=c:\where\to\write\the\file\on\the\device
 operation=run
 ; the command to run
 command=my_cool_thing.bat
-;# other run options. Values are their defaults.
+;# other run options. Values are the defaults if the option is not specified.
 ;wait_for_output=yes
 ;remote_output_file_name=
 ;working_directory=
@@ -247,7 +247,7 @@ wait_for_output=no
 command=cmd.exe /c del my_cool_thing.bat
 
 ;# Now you can go on with however many command sections you desire and 
-;# in whatever order to accommplish whatever need. Be wise.
+;# in whatever order to accomplish whatever need. Be wise.
 ```
 
 ### Live Response Remediation Scripts
@@ -261,7 +261,7 @@ $ cbinterface lr deviceNameOrIdHere remediate --write-template
 2021-03-13 18:45:10 analysis cbinterface.cli[32418] INFO  + wrote remediate.ini
 ```
 
-The contnet of remediate.ini file:
+The content of remediate.ini file:
 
 ```
 ## Example remediate routine file.
@@ -400,7 +400,7 @@ optional arguments:
 
 Note that device queries have different fields from process fields.
 
-Also note that if a device is offline, it's state will continue to show as NOT quarantined but know that the Carbon Black PSC will put the device into quarantine state as soon as the device comes back online.
+Also note that if a device is offline, its' state will continue to show as NOT quarantined but know that the Carbon Black PSC will put the device into quarantine state as soon as the device comes back online.
  
 Just using a value search on a hostname called 'fredLaptop' I can contain the resulting device:
 
