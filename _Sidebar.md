@@ -11,7 +11,7 @@
       * [Process Querying](./ProcessQuerying)
       * [Process Investigation](./ProcessInvestigation) 
       * [Live Response](./LiveResponse)
-        * [Commands](./LiveResponse#live-respoonse-commands)
+        * [Commands](./LiveResponse#live-response-commands)
         * [Collection](./LiveResponse#live-response-collection)
         * [Remediation](./LiveResponse#live-response-remediation)
         * [Playbooks](./LiveResponse#live-response-playbooks)
