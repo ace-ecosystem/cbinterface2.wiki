@@ -25,10 +25,10 @@
     * CBC PSC Only
       * [Device Queries](./DeviceQueries)
       * [Intel](./Intel-&-Detection)
-        * [Watchlists](./EDR-Watchlists)
-        * [Feeds](./Feeds)
-        * [Alerts](./Alerts)
-        * [Migrations](./Migrations)
+        * [Watchlists](./Intel-&-Detection#watchlists)
+        * [Feeds](./Intel-&-Detection#feeds)
+        * [Alerts](./Intel-&-Detection#alerts)
+        * [Migrations](./Intel-&-Detection#migrations)
       * [Universal Binary Store](./UBS)
     * CB Response Only
       * [Sensor Queries](./Response-Only-Functionality#query-sensors-response-only)
@@ -46,4 +46,4 @@
     * Creating Playbooks
     * [Response to PSC Migration](./User-Guide#migrate-response-watchlists-to-psc-edr-intel)
     * Any Alerts for a host?
-    * Tune a Query based PSC Watchlist
+    * [Tune a Query based PSC Watchlist](./Intel-&-Detection#example-update-an-watchlist-report-ioc-query)
