@@ -22,7 +22,7 @@
           * [Execute commands](./LiveResponse#execute)
       * Enumerations
       * [Sessions](./LiveResponse#live-response-sessions)
-    * CBC PSC Only
+    * CBC/CB PSC Only
       * [Device Queries](./DeviceQueries)
       * [Intel](./Intel-&-Detection)
         * [Watchlists](./Intel-&-Detection#watchlists)
