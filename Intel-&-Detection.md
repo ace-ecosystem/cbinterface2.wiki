@@ -1,6 +1,6 @@
 ## Intel & Detection
 
-For PSC, you can interface with several intel based APIs:
+For PSC, you can interface with several intel based APIs. Take note of the `--json` argument here, which can be used when exporting Watchlist, Feed, and Alert data in the sub-commands seen here:
 
 ```
 $ cbinterface intel -h
@@ -86,3 +86,128 @@ Enter new query: (parent_name:explorer.exe process_name:cmd.exe childproc_name:s
 ```
 
 The Carbon Black Cloud server will return an error if the new query does not validate and the Report IOC will not be updated.
+
+### Feeds
+
+Get information on the Intel Feeds configured for your Carbon Black PSC environments.
+
+```
+$ cbinterface intel feeds -h
+usage: cbinterface intel feeds [-h] [-lf] [-f GET_FEED] [-fr GET_FEED_REPORT]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -lf, --list-feeds     List all Feeds, public included.
+  -f GET_FEED, --get-feed GET_FEED
+                        Get Feed by ID. WARNING: Can return a lot of data
+  -s SEARCH_FOR_FEED, --search-for-feed SEARCH_FOR_FEED
+                        Search the Feeds for feed names containing this value.
+  -fr GET_FEED_REPORT, --get-feed-report GET_FEED_REPORT
+                        Get specific Report from specific Feed. format:
+                        feed_id/report_id
+```
+
+#### Feed Examples
+
+##### List feeds and grep to only see their names
+
+```
+$ cbinterface intel feeds -l | grep name
+                    name: Tor Exit Nodes
+                    name: Titan Pusher
+                    name: US Cybercom Malware Alert
+                    name: Carbon Black SANS
+                    name: ATT&CK Framework
+                    name: Carbon Black Known IOCs
+                    name: RedBeard Richard & The Cats
+                    name: AMSI Threat Intelligence
+                    name: Carbon Black Endpoint Suspicious Indicators
+                    name: Carbon Black Early Access Indicators
+                    name: Carbon Black Advanced Threats
+                    name: Carbon Black Endpoint Visibility
+                    name: Carbon Black Community
+                    name: Carbon Black TOR
+                    name: Carbon Black AlienVault
+                    name: Carbon Black Facebook ThreatExchange
+```
+
+##### Search for a feed by name:
+
+```
+$ cbinterface intel feeds -s 'Advanced'
+Feed object, bound to https://defense-prod05.conferdeploy.net.
+-------------------------------------------------------------------------------
+
+                  access: public
+                category: Carbon Black First Party
+                      id: PcpQGKFh5MLRtOE4BT3tQ
+                    name: Carbon Black Advanced Threats
+                   owner: Carbon Black
+            provider_url: https://www.carbonblack.com
+            source_label: Carbon Black
+                 summary: This watchlist is a list of high-confidence thr...
+
+```
+
+##### Export a Feed to JSON
+
+When using the `--json` argument, JSON formatted results are sent to standard out.
+
+Below is an example of exporting a feed to JSON, and using the `jq` tool to filter for the title of the third report:
+
+```
+$ cbinterface intel --json feeds -f PcpQGKFh5MLRtOE4BT3tQ | jq '.reports[3].title'
+"Defense Evasion - Signed Binary Proxy Execution - GPScript"
+```
+
+
+### Alerts
+
+An argument could be made that alerts belong outside of the `intel` command section, as alerts are detections, however, they're also signals. I treat them as intel, so here they are:
+
+```
+$ cbinterface intel alerts -h
+usage: cbinterface intel alerts [-h] [-g GET_ALERT] [-d DISMISS_ALERT]
+                                [-o OPEN_ALERT]
+                                [-u INTERACTIVELY_UPDATE_ALERT]
+                                [-r REMEDIATION_STATE] [-c COMMENT]
+                                {search} ...
+
+positional arguments:
+  {search}
+    search              Search Alerts with lucene syntax queries and/or value
+                        searches.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -g GET_ALERT, --get-alert GET_ALERT
+                        Get a specific Alert by ID.
+  -d DISMISS_ALERT, --dismiss-alert DISMISS_ALERT
+                        Dismiss an Alert by ID.
+  -o OPEN_ALERT, --open-alert OPEN_ALERT
+                        Open an Alert by ID.
+  -u INTERACTIVELY_UPDATE_ALERT, --interactively-update-alert INTERACTIVELY_UPDATE_ALERT
+                        Update Alert by ID.
+  -r REMEDIATION_STATE, --remediation-state REMEDIATION_STATE
+                        An Alert remediation state to use with any state
+                        change actions.
+  -c COMMENT, --comment COMMENT
+                        An Alert comment to use with any state change actions.
+```
+
+#### Example: Search for Alerts
+
+The search queries support lucene syntax and/or value searches.
+
+In this example, I will search to see if there are any alerts for a particular hostname I'm interested in. I am only interested in the last seven days and only in "OPEN" alerts. I also don't care for alerts designated with a severity of `1` (just an example). Finally, I'm particularly interested in persistence so I broadly search for that word. The output is JSON by default, so I pipe it to `jq` and filter the results for the alert reason field.
+
+```
+$ cbinterface intel alerts search 'device_name:computer7 severity:[2 TO *] Persistence' -cr 7d -as OPEN  | jq '.results[].reason'
+"Process lsass.exe was detected by the report \"Persistence - Create Accounts Using GUI\" in watchlist \"ATT&CK Framework\""
+"Process lsass.exe was detected by the report \"Persistence - Create Accounts Using GUI\" in watchlist \"ATT&CK Framework\""
+```
+
+
+
+
+
