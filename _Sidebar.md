@@ -24,7 +24,7 @@
       * [Sessions](./LiveResponse#live-response-sessions)
     * CBC PSC Only
       * [Device Queries](./DeviceQueries)
-      * [Intel](./Intel)
+      * [Intel](./Intel-&-Detection)
         * [Watchlists](./EDR-Watchlists)
         * [Feeds](./Feeds)
         * [Alerts](./Alerts)
