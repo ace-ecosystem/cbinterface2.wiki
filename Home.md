@@ -39,8 +39,8 @@ The base level command entry point:
 
 ```
 $ cbinterface -h
-usage: cbinterface [-h] [-d] [-e {response:ashland,psc:ashland}]
-                          [-sde {response:ashland,psc:ashland}]
+usage: cbinterface [-h] [-d] [-e {response:acme,psc:acme}]
+                          [-sde {response:acme,psc:acme}]
                           [-tz TIME_ZONE]
                           [--set-default-timezone SET_DEFAULT_TIMEZONE]
                           {query,pq,q,investigate,proc,i,live-response,lr,session,enumerate,e,sensor-query,sq,response_watchlist,rwl,device,d,ubs,intel}
@@ -68,10 +68,10 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -d, --debug           Turn on debug logging.
-  -e {response:ashland,psc:ashland}, --environment {response:ashland,psc:ashland}
+  -e {response:acme,psc:acme}, --environment {response:acme,psc:acme}
                         specify an environment to work with.
-                        Default=psc:ashland
-  -sde {response:ashland,psc:ashland}, --set-default-environment {response:ashland,psc:ashland}
+                        Default=psc:acme
+  -sde {response:acme,psc:acme}, --set-default-environment {response:acme,psc:acme}
                         configure your default Cb environment
   -tz TIME_ZONE, --time-zone TIME_ZONE
                         specify the timezone to override defaults. ex.
