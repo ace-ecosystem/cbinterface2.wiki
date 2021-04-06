@@ -207,7 +207,31 @@ $ cbinterface intel alerts search 'device_name:computer7 severity:[2 TO *] Persi
 "Process lsass.exe was detected by the report \"Persistence - Create Accounts Using GUI\" in watchlist \"ATT&CK Framework\""
 ```
 
+If I'm performing an investigation on a host, this could be a lead and I may want to investigate these processes.
 
+#### Example: Disable Alerts in Mass
 
+In this example I query for alerts, filter the results for the alert IDs, and feed those results back into a new `cbinterface` session with instructions to read alert IDs from standard input and dismiss those alerts as false positives with a comment.
+
+```
+$ cbinterface intel alerts search 'device_name:computer7 severity:2 process_name:stagentsvc.exe' -cr 7d -as OPEN   | jq '.results[].id' | cbinterface intel alerts --from-stdin -d -r 'FALSE_POSITVE' -c 'This is Netskope'
+[
+  {
+    "state": "DISMISSED",
+    "remediation": "FALSE_POSITVE",
+    "last_update_time": "2021-04-06T02:31:09.229Z",
+    "comment": "This is Netskope",
+    "changed_by": "93GFYY2CSB"
+  },
+  {
+    "state": "DISMISSED",
+    "remediation": "FALSE_POSITVE",
+    "last_update_time": "2021-04-06T02:31:11.018Z",
+    "comment": "This is Netskope",
+    "changed_by": "93GFYY2CSB"
+  },
+...
+REMOVED MORE RESULTS
+```
 
 
