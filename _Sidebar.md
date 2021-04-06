@@ -29,7 +29,7 @@
         * [Feeds](./Intel-&-Detection#feeds)
         * [Alerts](./Intel-&-Detection#alerts)
         * [Migrations](./Intel-&-Detection#migrations)
-      * [Universal Binary Store](./UBS)
+      * [Universal Binary Store (UBS)](./UBS)
     * CB Response Only
       * [Sensor Queries](./Response-Only-Functionality#query-sensors-response-only)
       * [Watchlists](./Response-Only-Functionality#response-watchlists)
@@ -43,6 +43,7 @@
       * Delete a File
       * [Containing Device](./LiveResponse#endpoint-containment)
       * [Close LR Session](./LiveResponse#close-a-live-response-session)
+    * [Download Binary from CBC UBS](./UBS#example-download-binaries-from-the-cbc)
     * Creating Playbooks
     * [Response to PSC Migration](./User-Guide#migrate-response-watchlists-to-psc-edr-intel)
     * [Search for Alerts on host](./Intel-&-Detection#example-search-for-alerts)
