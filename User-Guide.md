@@ -5,6 +5,21 @@ This section is a work in progress. So if you have a question about anything, co
 Also, if you find any issue at all, let me know and I'll fix it. Additionally, feel free to contact me with general questions or anything else and I will try and help. Open an issue on Github or email me.
 
 
+  * Process Analysis & Investigation
+  * Live Response
+    * Collect a File
+    * Kill a Process
+    * Collecting Browsing History
+    * Remediation Script
+    * Delete a File
+    * [Containing Device](./LiveResponse#endpoint-containment)
+    * [Close LR Session](./LiveResponse#close-a-live-response-session)
+  * [Download Binary from CBC UBS](./UBS#example-download-binaries-from-the-cbc)
+  * Creating Playbooks
+  * [Response to PSC Migration](./User-Guide#migrate-response-watchlists-to-psc-edr-intel)
+  * [Search for Alerts on host](./Intel-&-Detection#example-search-for-alerts)
+  * [Tune a Query based PSC Watchlist](./Intel-&-Detection#example-update-an-watchlist-report-ioc-query)
+
 ### Migrate Response Watchlists to PSC EDR Intel
 
 There are three different ways to migrate Response Watchlists to PSC EDR Watchlists:
