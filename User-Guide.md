@@ -15,10 +15,67 @@ Also, if you find any issue at all, let me know and I'll fix it. Additionally, f
     * [Containing Device](./LiveResponse#endpoint-containment)
     * [Close LR Session](./LiveResponse#close-a-live-response-session)
   * [Download Binary from CBC UBS](./UBS#example-download-binaries-from-the-cbc)
-  * Creating Playbooks
+  * [Creating Playbooks](./User-Guide#creating-a-playbook)
   * [Response to PSC Migration](./User-Guide#migrate-response-watchlists-to-psc-edr-intel)
   * [Search for Alerts on host](./Intel-&-Detection#example-search-for-alerts)
   * [Tune a Query based PSC Watchlist](./Intel-&-Detection#example-update-an-watchlist-report-ioc-query)
+
+### Create a Playbook
+
+In this example, I will create a playbook that downloads a file, executes a couple commands, and uploads a file.
+
+First, write the `playbook.ini` template file to have something to start with:
+
+```
+$ cbinterface live-response hostname playbook --write-template 
+2021-04-08 18:08:33 analysis cbinterface.cli[14333] INFO  + wrote playbook.ini
+```
+
+Make sure and read the comments in that `playbook.ini` template.
+
+Next, I edited the contents of the `playbook.ini` to be the following:
+
+```
+[overview]
+name=Full Collection
+description=Execute a full live response collection on this host.
+
+[command_download_lr]
+operation=download
+file_path=/opt/skelator/collection/lr.exe
+client_file_path={WORK_DIR}\lr.exe
+
+[command_extract_lr]
+operation=run
+command=lr.exe -y
+wait_for_output=no
+wait_for_completion=yes
+
+[command_execute_collection]
+operation=run
+command=C:\Program Files\Confer\temp\lr\win32\tools\collect.bat
+wait_for_output=no
+wait_for_completion=yes
+; 30 minute timeout ( should take less than 10 )
+wait_timeout=1800
+
+[upload_result]
+operation=upload
+path={WORK_DIR}\lr\win32\output\{HOSTNAME}.{WILDMATCH}.7z
+post_completion_command=streamline.py *.7z
+```
+Everything in brackets is a placeholder for a predefined value that `cbinterface` will add (details in `playbook.ini`), except for the "{WILDMATCH}". The "{WILDMATCH}" is a special directive for the upload command that can be use on the `path` variable to match on files that look like the file in the `path` variable.
+
+Finally, I saved that file to `full_collection.ini` and added it to the global config playbook section, seen below:
+
+```
+$ cat /etc/carbonblack/cbinterface.ini 
+[playbooks]
+full_collect=/etc/carbonblack/playbook_configs/full_collection.ini
+```
+Hopefully that's pretty self explanatory after reading the comments in the `playbook.ini` template file.
+
+
 
 ### Migrate Response Watchlists to PSC EDR Intel
 
