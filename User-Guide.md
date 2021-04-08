@@ -20,7 +20,7 @@ Also, if you find any issue at all, let me know and I'll fix it. Additionally, f
   * [Search for Alerts on host](./Intel-&-Detection#example-search-for-alerts)
   * [Tune a Query based PSC Watchlist](./Intel-&-Detection#example-update-an-watchlist-report-ioc-query)
 
-### Create a Playbook
+### Creating a Playbook
 
 In this example, I will create a playbook that downloads a file, executes a couple commands, and uploads a file.
 
