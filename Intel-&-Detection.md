@@ -73,7 +73,7 @@ cbinterface intel watchlists -wr 0KspU7cfSQ4S4WgsNl7Wg
 		field: None
 		link: None
 		ignored: False
-		ioc_value: (parent_name:explorer.exe process_name:cmd.exe childproc_name:schtasks.exe -process_username:blahUser) -enriched:true
+		ioc_value: (parent_name:explorer.exe process_name:cmd.exe childproc_name:schtasks.exe) -enriched:true
 
 ```
 
@@ -81,7 +81,7 @@ So there is just one IOC in this report. We can edit the query like so:
 
 ```
 $ cbinterface intel watchlists --update-ioc-query 0KspU7cfSQ4S4WgsNl7Wg/1
-Enter new query: (parent_name:explorer.exe process_name:cmd.exe childproc_name:schtasks.exe -process_username:a277547 -childproc_name:admin-tool1.exe) -enriched:true 
+Enter new query: (parent_name:explorer.exe process_name:cmd.exe childproc_name:schtasks.exe -childproc_name:admin-tool1.exe) -enriched:true 
 2021-04-05 20:35:19 analysis cbinterface.psc.cli[6386] INFO Query IOC ID=1 of report ID=7cfS4WgsQ0KspU4SNl7Wg successfully updated.
 ```
 
