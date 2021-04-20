@@ -88,6 +88,20 @@ $ cbinterface i SC8EF33S-029256ac-00001348-00000000-1d732b88c85a110 -i | grep 'P
 
 You can then look this sha256 up in VT to see that it is a NanoCore RAT. 
 
+##### Get all the Events
+
+It is helpful to review all of the process events around the execution we know about. I like to write everything to a file I call a "lr_lite" file. The `-w` flag means to walk the process tree and inspect every process. By default, this means that all process events are printed for every process in the process tree.
+
+```
+$ cbinterface i SC8EF33S-029256ac-00001348-00000000-1d732b88c85a110 -w > lr_lite.SC8EF33S-029256ac-00001348-00000000-1d732b88c85a110.txt
+```
+
+Now you can `less` or `grep` the above file as needed. If you just want to see network connections and file modifications for every process in the process tree, you could execute the following:
+
+`cbinterface i SC8EF33S-029256ac-00001348-00000000-1d732b88c85a110 -w -nc -fm`
+
+For this sample, you can study the event data in the above "lr_lite" file to find all artifacts needing remediation.
+
 #### Contain the host
 
 Next, if this was a real incident, we would contain the host. The following command accomplishes this:
@@ -102,18 +116,6 @@ $ cbinterface live-response asdfBox -q
 2021-04-20 11:39:49 analysis cbinterface.psc.cli[17209] INFO device 43144876:asdfBox will change quarantine state when it comes online 👌
 2021-04-20 11:39:49 analysis cbinterface.psc.cli[17209] INFO Device 43144876:asdfBox is set to quarantine.
 ```
-
-##### Get all the Events
-
-It is helpful to review all of the process events around the execution we know about. I like to write everything to a file I call a "lr_lite" file. The `-w` flag means to walk the process tree and inspect every process. By default, this means that all process events are printed for every process in the process tree.
-
-```
-$ cbinterface i SC8EF33S-029256ac-00001348-00000000-1d732b88c85a110 -w > lr_lite.SC8EF33S-029256ac-00001348-00000000-1d732b88c85a110.txt
-```
-
-Now you can `less` or `grep` the above file as needed. If you just want to see network connections and file modifications for every process in the process tree, you could execute the following:
-
-`cbinterface i SC8EF33S-029256ac-00001348-00000000-1d732b88c85a110 -w -nc -fm`
 
 #### Question: Where did this come from?
 
