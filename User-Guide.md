@@ -50,7 +50,7 @@ $ cbinterface investigate SC8EF33S-029256ac-00001160-00000000-1d732b8d5d1aad0 -i
   Internal IP: 10.21.21.110
 ```
 
-> NOTE: `i` is shorthand for `investigate`.. so the above command would be: `cbinterface i SC8EF33S-029256ac-00001160-00000000-1d732b8d5d1aad0 -i`
+> NOTE: `i` is shorthand for `investigate`.. so the above command is also: `cbinterface i SC8EF33S-029256ac-00001160-00000000-1d732b8d5d1aad0 -i`
 
 To get an idea of where this process came from, print the process ancestry:
 
