@@ -34,7 +34,7 @@
       * [Sensor Queries](./Response-Only-Functionality#query-sensors-response-only)
       * [Watchlists](./Response-Only-Functionality#response-watchlists)
   * [How-To & Examples](./User-Guide)
-    * Process Analysis & Investigation
+    * [Remediating Malware Infection](./User-Guide#remediating-a-nanocore-infection)
     * Live Response
       * Collect a File
       * Kill a Process
