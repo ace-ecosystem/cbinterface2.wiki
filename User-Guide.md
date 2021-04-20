@@ -344,6 +344,15 @@ There are three different ways to migrate Response Watchlists to PSC EDR Watchli
 
 All of the above use the `yield_reports_created_from_response_watchlists` to convert Response Watchlists into PSC EDR Reports. That function converts the Response queries to valid PSC EDR queries. If a query doesn't validate/convert, a log is generated and it is skipped. If it does validate, a Report is generated. If the Watchlist, in Response, was really slow or had errors the resulting PSC EDR Report will be set to "ignore" automatically. Additionally, I passed all the available context about the Response Watchlist into the description of the resulting Reports.
 
+> NOTE: I've found that the order of operation has changed and parenthese must be put around `OR` items if they were not previously.
+> This means you need to review all watchlists where you use `OR` and make sure parentheses are appropriately placed around the OR'd items.
+
+> This example response query: process_name:schtasks.exe cmdline:"\"DHCP Monitor\"" OR cmdline:"\"WAN Host\""
+
+> Would become: process_name:schtasks.exe process_cmdline:"\\"DHCP\\ Monitor\\"" OR process_cmdline:"\\"WAN\\ Host\\""
+
+> And needs to be like: process_name:schtasks.exe (process_cmdline:"\\"DHCP\\ Monitor\\"" OR process_cmdline:"\\"WAN\\ Host\\"")
+
 #### The Migration Strategy
 
 With over over 300 custom Response Watchlists, here is the strategy I used to migrate them to PSC EDR Watchlists:
